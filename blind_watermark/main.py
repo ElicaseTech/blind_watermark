@@ -162,7 +162,7 @@ async def extract_text(
     img_bytes = await image.read()
     embed_img = _imdecode(img_bytes, cv2.IMREAD_COLOR)
     wm = WaterMark(password_wm=password_wm, password_img=password_img)
-    result = wm.extract(embed_img=embed_img, wm_shape=(1, bit_len), mode="str")
+    result = wm.extract(embed_img=embed_img, wm_shape=bit_len, mode="str")
     return JSONResponse({"watermark": result})
 
 @app.post("/extract/image", summary="Extract image watermark")
